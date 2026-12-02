@@ -13,7 +13,7 @@
         .event-block:hover .event-tooltip { display: block; }
     </style>
 </head>
-<body class="bg-gray-900 text-gray-100 h-screen flex flex-col overflow-hidden">
+<body class="bg-gray-900 text-gray-100 flex flex-col min-h-screen">
 
     <!-- 通知トースト -->
     <div id="toast" class="fixed top-20 right-4 bg-blue-600 text-white px-4 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full opacity-0 z-[100] flex items-center space-x-2">
@@ -139,10 +139,9 @@
     </header>
 
     <!-- メインカレンダー -->
-    <main class="flex-1 w-full p-1 sm:p-2 max-w-7xl mx-auto h-[calc(100vh-50px)] overflow-y-auto overflow-x-hidden relative">
-        <!-- 横スクロールをなくし、画面幅に合わせる（縦スクロールのみ） -->
-        <div class="w-full min-h-[700px] flex flex-col h-full">
-            <div class="grid grid-cols-7 gap-1 mb-1 shrink-0 sticky top-0 bg-gray-900/95 backdrop-blur-sm z-10 pt-1 pb-1">
+    <main class="flex-1 w-full p-1 sm:p-2 max-w-7xl mx-auto relative">
+        <div class="w-full flex flex-col">
+            <div class="grid grid-cols-7 gap-1 mb-1 shrink-0 sticky top-0 bg-gray-900/95 backdrop-blur-sm z-30 pt-1 pb-1">
                 <div class="text-center text-[10px] sm:text-xs font-bold text-red-400 py-0.5">日</div>
                 <div class="text-center text-[10px] sm:text-xs font-bold text-gray-400 py-0.5">月</div>
                 <div class="text-center text-[10px] sm:text-xs font-bold text-gray-400 py-0.5">火</div>
@@ -151,7 +150,7 @@
                 <div class="text-center text-[10px] sm:text-xs font-bold text-gray-400 py-0.5">金</div>
                 <div class="text-center text-[10px] sm:text-xs font-bold text-blue-400 py-0.5">土</div>
             </div>
-            <div id="calendarGrid" class="grid grid-cols-7 gap-1 flex-1 pb-4"></div>
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1 pb-24"></div>
         </div>
     </main>
 
