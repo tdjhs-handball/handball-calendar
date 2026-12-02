@@ -139,17 +139,20 @@
     </header>
 
     <!-- メインカレンダー -->
-    <main class="flex-1 w-full p-2 flex flex-col max-w-7xl mx-auto h-[calc(100vh-50px)] overflow-hidden">
-        <div class="grid grid-cols-7 gap-1 mb-1 shrink-0">
-            <div class="text-center text-xs font-bold text-red-400 py-0.5">日</div>
-            <div class="text-center text-xs font-bold text-gray-400 py-0.5">月</div>
-            <div class="text-center text-xs font-bold text-gray-400 py-0.5">火</div>
-            <div class="text-center text-xs font-bold text-gray-400 py-0.5">水</div>
-            <div class="text-center text-xs font-bold text-gray-400 py-0.5">木</div>
-            <div class="text-center text-xs font-bold text-gray-400 py-0.5">金</div>
-            <div class="text-center text-xs font-bold text-blue-400 py-0.5">土</div>
+    <main class="flex-1 w-full p-1 sm:p-2 max-w-7xl mx-auto h-[calc(100vh-50px)] overflow-y-auto overflow-x-hidden relative">
+        <!-- 横スクロールをなくし、画面幅に合わせる（縦スクロールのみ） -->
+        <div class="w-full min-h-[700px] flex flex-col h-full">
+            <div class="grid grid-cols-7 gap-1 mb-1 shrink-0 sticky top-0 bg-gray-900/95 backdrop-blur-sm z-10 pt-1 pb-1">
+                <div class="text-center text-[10px] sm:text-xs font-bold text-red-400 py-0.5">日</div>
+                <div class="text-center text-[10px] sm:text-xs font-bold text-gray-400 py-0.5">月</div>
+                <div class="text-center text-[10px] sm:text-xs font-bold text-gray-400 py-0.5">火</div>
+                <div class="text-center text-[10px] sm:text-xs font-bold text-gray-400 py-0.5">水</div>
+                <div class="text-center text-[10px] sm:text-xs font-bold text-gray-400 py-0.5">木</div>
+                <div class="text-center text-[10px] sm:text-xs font-bold text-gray-400 py-0.5">金</div>
+                <div class="text-center text-[10px] sm:text-xs font-bold text-blue-400 py-0.5">土</div>
+            </div>
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1 flex-1 pb-4"></div>
         </div>
-        <div id="calendarGrid" class="grid grid-cols-7 gap-1 flex-1 min-h-0"></div>
     </main>
 
     <script type="module">
@@ -269,7 +272,7 @@
 
             for (let i = 0; i < firstDay; i++) {
                 const emptyCell = document.createElement('div');
-                emptyCell.className = 'bg-gray-800/30 rounded-lg p-1 border border-gray-700/30 min-h-[80px]';
+                emptyCell.className = 'bg-gray-800/30 rounded-lg p-1 border border-gray-700/30 min-h-[120px]';
                 grid.appendChild(emptyCell);
             }
 
@@ -278,7 +281,7 @@
                 const cell = document.createElement('div');
                 const isToday = day === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear();
                 
-                cell.className = `bg-gray-800 rounded-lg p-1.5 border flex flex-col relative transition-colors group min-h-[90px] overflow-hidden ${
+                cell.className = `bg-gray-800 rounded-lg p-1 sm:p-1.5 border flex flex-col relative transition-colors group min-h-[120px] overflow-hidden ${
                     isToday ? 'border-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.3)]' : 'border-gray-700 hover:border-gray-500'
                 }`;
 
@@ -289,10 +292,10 @@
                 let dayColorClass = 'text-gray-300';
                 if (dayOfWeek === 0) dayColorClass = 'text-red-400 font-bold';
                 if (dayOfWeek === 6) dayColorClass = 'text-blue-400 font-bold';
-                if (isToday) dayColorClass = 'text-white font-bold bg-blue-600 rounded-full w-6 h-6 flex items-center justify-center';
+                if (isToday) dayColorClass = 'text-white font-bold bg-blue-600 rounded-full w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center';
 
                 header.innerHTML = `
-                    <span class="text-xs ${dayColorClass} w-6 h-6 flex items-center justify-center rounded-full ${isToday ? '' : ''}">
+                    <span class="text-[10px] sm:text-xs ${dayColorClass} w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center rounded-full">
                         ${day}
                     </span>
                 `;
@@ -330,23 +333,23 @@
                         borderColor = 'border-purple-500';
                     }
 
-                    evEl.className = `event-block relative text-[11px] text-gray-100 border-l-4 px-2 py-1.5 rounded-r flex flex-col leading-tight cursor-pointer shrink-0 bg-gray-700/90 hover:bg-gray-600 ${borderColor} shadow-sm`;
+                    evEl.className = `event-block relative text-[10px] sm:text-[11px] text-gray-100 border-l-[3px] sm:border-l-4 px-1 sm:px-2 py-1 sm:py-1.5 rounded-r flex flex-col leading-tight cursor-pointer shrink-0 bg-gray-700/90 hover:bg-gray-600 ${borderColor} shadow-sm`;
                     
                     evEl.onclick = (e) => {
                         e.stopPropagation();
                         openEventModal(dateStr, ev);
                     };
 
-                    let timeStr = ev.startTime ? `<span class="bg-blue-600/40 text-blue-200 font-extrabold px-2 py-0.5 rounded text-[11px] shadow-sm">${ev.startTime}${ev.endTime ? ' 〜 ' + ev.endTime : ''}</span>` : '';
-                    let badge = ev.type && ev.type !== 'none' ? `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded border shadow-sm ${badgeBg}">${ev.type}</span>` : '';
-                    let authorStr = ev.author ? `<span class="text-gray-400 text-[9px]">(${ev.author})</span>` : '';
+                    let timeStr = ev.startTime ? `<span class="bg-blue-600/40 text-blue-200 font-extrabold px-1 sm:px-2 py-0.5 rounded text-[9px] sm:text-[11px] shadow-sm whitespace-nowrap">${ev.startTime}${ev.endTime ? '〜' + ev.endTime : ''}</span>` : '';
+                    let badge = ev.type && ev.type !== 'none' ? `<span class="px-1 sm:px-2 py-0.5 text-[9px] sm:text-[11px] font-extrabold rounded border shadow-sm ${badgeBg} whitespace-nowrap">${ev.type}</span>` : '';
+                    let authorStr = ev.author ? `<span class="text-gray-400 text-[8px] sm:text-[9px] truncate">(${ev.author})</span>` : '';
 
                     evEl.innerHTML = `
-                        <div class="flex items-center justify-between gap-1 mb-1">
-                            <div class="flex items-center gap-1.5 flex-wrap">${badge}${timeStr}</div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-1 mb-0.5 sm:mb-1">
+                            <div class="flex items-center gap-1 flex-wrap">${badge}${timeStr}</div>
                             ${authorStr}
                         </div>
-                        <div class="font-medium text-white text-xs truncate w-full">${ev.text || ''}</div>
+                        <div class="font-medium text-white text-[10px] sm:text-xs truncate w-full">${ev.text || ''}</div>
                     `;
                     eventsContainer.appendChild(evEl);
 
@@ -380,7 +383,7 @@
                 cell.appendChild(eventsContainer);
 
                 const addBtn = document.createElement('button');
-                addBtn.className = 'w-full py-2 bg-gray-700/60 hover:bg-blue-600 hover:text-white text-gray-300 text-xs rounded transition-colors shrink-0 mt-auto font-bold flex items-center justify-center border border-gray-600 shadow-sm';
+                addBtn.className = 'w-full py-1 sm:py-2 bg-gray-700/60 hover:bg-blue-600 hover:text-white text-gray-300 text-[10px] sm:text-xs rounded transition-colors shrink-0 mt-auto font-bold flex items-center justify-center border border-gray-600 shadow-sm';
                 addBtn.textContent = '+ 追加';
                 addBtn.onclick = () => openEventModal(dateStr);
                 cell.appendChild(addBtn);
