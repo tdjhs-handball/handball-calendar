@@ -70,6 +70,7 @@
                         <option value="外練" class="text-orange-400">外練</option>
                         <option value="中練" class="text-blue-400">中練</option>
                         <option value="ミーティング" class="text-purple-400">ミーティング</option>
+                        <option value="試合" class="text-lime-400">試合</option>
                     </select>
                 </div>
                 <div>
@@ -330,6 +331,9 @@
                     } else if (ev.type === 'ミーティング') {
                         badgeBg = 'bg-purple-500/30 text-purple-300 border-purple-500 font-bold';
                         borderColor = 'border-purple-500';
+                    } else if (ev.type === '試合') {
+                        badgeBg = 'bg-lime-500/30 text-lime-300 border-lime-500 font-bold';
+                        borderColor = 'border-lime-500';
                     }
 
                     evEl.className = `event-block relative text-[10px] sm:text-[11px] text-gray-100 border-l-[3px] sm:border-l-4 px-1 sm:px-2 py-1 sm:py-1.5 rounded-r flex flex-col leading-tight cursor-pointer shrink-0 bg-gray-700/90 hover:bg-gray-600 ${borderColor} shadow-sm`;
@@ -566,7 +570,7 @@
                     body: JSON.stringify({
                         contents: [{
                             parts: [
-                                { text: "Extract schedule events from this image. Output JSON array with objects containing: date (YYYY-MM-DD), startTime (HH:MM or empty), endTime (HH:MM or empty), type (外練/中練/ミーティング/none), text (exact text). Current year is " + currentYear },
+                                { text: "Extract schedule events from this image. Output JSON array with objects containing: date (YYYY-MM-DD), startTime (HH:MM or empty), endTime (HH:MM or empty), type (外練/中練/ミーティング/試合/none), text (exact text). Current year is " + currentYear },
                                 { inline_data: { mime_type: file.type, data: base64Data } }
                             ]
                         }],
