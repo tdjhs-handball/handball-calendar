@@ -63,27 +63,64 @@
                         <input type="time" id="eventInputEndTime" style="color-scheme: dark;" class="w-full p-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-base">
                     </div>
                 </div>
+
                 <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-1">練習種別</label>
-                    <select id="eventInputType" class="w-full p-2.5 bg-gray-700 border border-gray-600 text-white font-bold rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    <label class="block text-sm font-medium text-gray-300 mb-1">種別</label>
+                    <select id="eventInputType" class="w-full p-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
                         <option value="none">指定なし</option>
-                        <option value="外練" class="text-orange-400">外練</option>
-                        <option value="中練" class="text-blue-400">中練</option>
-                        <option value="ミーティング" class="text-purple-400">ミーティング</option>
-                        <option value="試合" class="text-lime-400">試合</option>
+                        <option value="外練">外練</option>
+                        <option value="中練">中練</option>
+                        <option value="ミーティング">ミーティング</option>
+                        <option value="試合">試合</option>
                     </select>
                 </div>
+
                 <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-1">予定の内容 (任意)</label>
-                    <input type="text" id="eventInputText" placeholder="練習試合、ミーティングなど" class="w-full p-2 bg-gray-700 border border-gray-600 text-white placeholder-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    <label class="block text-sm font-medium text-gray-300 mb-1">予定の内容</label>
+                    <input type="text" id="eventInputText" placeholder="例: 〇〇高校と練習試合" class="w-full p-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+
+                <div class="flex justify-between mt-6">
+                    <button id="deleteEventBtn" class="bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-600/50 font-semibold py-2 px-4 rounded-lg transition-colors hidden">削除</button>
+                    <div class="flex space-x-3 ml-auto">
+                        <button id="closeEventModalBtn" class="bg-gray-700 hover:bg-gray-600 text-gray-200 font-semibold py-2 px-4 rounded-lg transition-colors">キャンセル</button>
+                        <button id="saveEventBtn" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg transition-colors shadow-md">保存</button>
+                    </div>
                 </div>
             </div>
-            <div class="flex justify-between mt-6">
-                <button id="deleteEventBtn" class="bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-600/50 font-semibold py-2 px-4 rounded-lg transition-colors hidden">削除</button>
-                <div class="flex space-x-3 ml-auto">
-                    <button id="closeEventModalBtn" class="bg-gray-700 hover:bg-gray-600 text-gray-200 font-semibold py-2 px-4 rounded-lg transition-colors">キャンセル</button>
-                    <button id="saveEventBtn" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg transition-colors shadow-md">保存</button>
+        </div>
+    </div>
+
+    <!-- まとめて入力モーダル -->
+    <div id="bulkInputModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center transition-opacity">
+        <div class="bg-gray-800 rounded-2xl shadow-2xl p-6 max-w-2xl w-full mx-4 border border-gray-700 max-h-[90vh] flex flex-col">
+            <h3 class="text-lg font-bold mb-4 text-white border-b border-gray-700 pb-2 shrink-0">まとめて入力</h3>
+            
+            <div class="mb-4 shrink-0">
+                <label class="block text-sm font-medium text-gray-300 mb-1">入力する月</label>
+                <div class="flex items-center space-x-2 w-48">
+                    <button id="bulkPrevMonthBtn" class="p-2.5 bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded-lg text-gray-300 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+                    <input type="month" id="bulkTargetMonth" style="color-scheme: dark;" class="flex-1 p-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-base text-center cursor-pointer">
+                    <button id="bulkNextMonthBtn" class="p-2.5 bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded-lg text-gray-300 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
                 </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto min-h-0 mb-4 pr-1 space-y-3" id="bulkInputRowsContainer">
+                <!-- 行がここに追加されます -->
+            </div>
+            
+            <div class="shrink-0 mb-4">
+                <button id="addBulkRowBtn" class="w-full py-2 border border-dashed border-gray-600 rounded-lg text-gray-400 hover:text-white hover:border-gray-400 transition-colors text-sm font-medium flex items-center justify-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                    入力枠を追加する
+                </button>
+            </div>
+
+            <div class="flex justify-end space-x-3 shrink-0 mt-auto">
+                <button id="closeBulkModalBtn" class="bg-gray-700 hover:bg-gray-600 text-gray-200 font-semibold py-2 px-4 rounded-lg transition-colors">キャンセル</button>
+                <button id="execBulkBtn" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg transition-colors shadow-md flex items-center">
+                    一括登録する
+                </button>
             </div>
         </div>
     </div>
@@ -129,12 +166,13 @@
 
             <div class="flex items-center space-x-2 relative">
                 <div class="flex items-center bg-gray-700 rounded-lg overflow-hidden border border-gray-600">
-                    <input type="password" id="geminiApiKey" placeholder="Gemini APIキー" class="bg-transparent text-white text-xs px-2 py-1.5 w-20 sm:w-24 focus:outline-none">
-                    <button id="aiBtn" class="bg-purple-600 hover:bg-purple-500 text-white text-xs px-2.5 py-1.5 font-medium transition-colors flex items-center">AI入力</button>
+                    <input type="password" id="geminiApiKey" placeholder="Gemini APIキー" class="bg-transparent text-white text-[10px] sm:text-xs px-2 py-1.5 w-16 sm:w-20 focus:outline-none">
+                    <button id="bulkBtn" class="bg-blue-600 hover:bg-blue-500 text-white text-[10px] sm:text-xs px-2 py-1.5 font-medium transition-colors border-r border-gray-600 whitespace-nowrap">一括入力</button>
+                    <button id="aiBtn" class="bg-purple-600 hover:bg-purple-500 text-white text-[10px] sm:text-xs px-2 py-1.5 font-medium transition-colors flex items-center whitespace-nowrap" title="画像から予定を読み取る">画像読取</button>
                     <input type="file" id="aiImageInput" accept="image/*" class="hidden">
                 </div>
 
-                <button id="copyLinkBtn" class="flex items-center px-2.5 py-1.5 bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-medium rounded-lg transition-colors border border-gray-600">共有する</button>
+                <button id="copyLinkBtn" class="flex items-center px-2 py-1.5 bg-gray-700 hover:bg-gray-600 text-gray-200 text-[10px] sm:text-xs font-medium rounded-lg transition-colors border border-gray-600 whitespace-nowrap">共有</button>
             </div>
         </div>
     </header>
@@ -160,6 +198,11 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        // ==========================================
+        // 🌟 友達と共有するためのデータベース設定 🌟
+        // Firebase (https://firebase.google.com/?hl=ja) で無料プロジェクトを作成し、
+        // 発行された設定コードを以下の YOUR_FIREBASE_CONFIG に貼り付けてください。
+        // ==========================================
         const YOUR_FIREBASE_CONFIG = {
             apiKey: "AIzaSyAlQyIa9Jz773Fhtk2Fwn_k2gb5WVRaVb8",
             authDomain: "handball-calendar-9f3bf.firebaseapp.com",
@@ -543,6 +586,129 @@
                 dropdown.classList.add('hidden');
             }
         });
+
+        // 📝 まとめて入力機能
+        const bulkRowsContainer = document.getElementById('bulkInputRowsContainer');
+
+        function createBulkRow() {
+            const row = document.createElement('div');
+            row.className = 'flex flex-wrap sm:flex-nowrap gap-2 bg-gray-700/50 p-2 rounded-lg border border-gray-600/50 items-center relative';
+            row.innerHTML = `
+                <div class="flex items-center gap-1">
+                    <input type="number" min="1" max="31" placeholder="日" class="w-14 p-1.5 bg-gray-700 border border-gray-600 text-white rounded focus:ring-1 focus:ring-blue-500 outline-none text-sm text-center bulk-day">
+                    <span class="text-gray-400 text-xs shrink-0 mr-1">日</span>
+                </div>
+                <select class="w-full sm:w-28 p-1.5 bg-gray-700 border border-gray-600 text-white rounded focus:ring-1 focus:ring-blue-500 outline-none text-sm bulk-type">
+                    <option value="none">指定なし</option>
+                    <option value="外練">外練</option>
+                    <option value="中練">中練</option>
+                    <option value="ミーティング">ミーティング</option>
+                    <option value="試合">試合</option>
+                </select>
+                <div class="flex items-center gap-1 w-full sm:w-auto">
+                    <input type="time" style="color-scheme: dark;" class="w-24 p-1.5 bg-gray-700 border border-gray-600 text-white rounded focus:ring-1 focus:ring-blue-500 outline-none text-sm bulk-start">
+                    <span class="text-gray-400 text-xs">〜</span>
+                    <input type="time" style="color-scheme: dark;" class="w-24 p-1.5 bg-gray-700 border border-gray-600 text-white rounded focus:ring-1 focus:ring-blue-500 outline-none text-sm bulk-end">
+                </div>
+                <input type="text" placeholder="内容 (例: 〇〇高校と練習試合)" class="flex-1 min-w-[150px] p-1.5 bg-gray-700 border border-gray-600 text-white rounded focus:ring-1 focus:ring-blue-500 outline-none text-sm bulk-text">
+                <button class="absolute -top-2 -right-2 bg-gray-800 border border-gray-600 text-gray-400 hover:text-red-400 p-1 rounded-full transition-colors shadow-md sm:relative sm:top-0 sm:right-0 sm:bg-transparent sm:border-none sm:shadow-none" onclick="this.parentElement.remove()" title="行を削除">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            `;
+            return row;
+        }
+
+        document.getElementById('bulkBtn').onclick = () => {
+            const monthVal = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+            document.getElementById('bulkTargetMonth').value = monthVal;
+            
+            bulkRowsContainer.innerHTML = '';
+            // 初期状態で3行追加
+            for(let i=0; i<3; i++) {
+                bulkRowsContainer.appendChild(createBulkRow());
+            }
+            
+            document.getElementById('bulkInputModal').classList.remove('hidden');
+        };
+
+        document.getElementById('addBulkRowBtn').onclick = () => {
+            bulkRowsContainer.appendChild(createBulkRow());
+            bulkRowsContainer.scrollTop = bulkRowsContainer.scrollHeight;
+        };
+
+        function changeBulkMonth(offset) {
+            const input = document.getElementById('bulkTargetMonth');
+            if (!input.value) return;
+            let [y, m] = input.value.split('-').map(Number);
+            m += offset;
+            if (m < 1) { m = 12; y--; }
+            if (m > 12) { m = 1; y++; }
+            input.value = `${y}-${String(m).padStart(2, '0')}`;
+        }
+
+        document.getElementById('bulkPrevMonthBtn').onclick = () => changeBulkMonth(-1);
+        document.getElementById('bulkNextMonthBtn').onclick = () => changeBulkMonth(1);
+
+        document.getElementById('closeBulkModalBtn').onclick = () => {
+            document.getElementById('bulkInputModal').classList.add('hidden');
+        };
+
+        document.getElementById('execBulkBtn').onclick = async () => {
+            const targetMonthStr = document.getElementById('bulkTargetMonth').value;
+            if (!targetMonthStr) { showToast("月を選択してください"); return; }
+            
+            const [targetYearStr, targetMonthNumStr] = targetMonthStr.split('-');
+            const targetYear = parseInt(targetYearStr, 10);
+            const targetMonth = parseInt(targetMonthNumStr, 10) - 1;
+
+            const eventsToAdd = [];
+            const rowElements = bulkRowsContainer.children;
+            
+            for (let i = 0; i < rowElements.length; i++) {
+                const row = rowElements[i];
+                const dayVal = row.querySelector('.bulk-day').value;
+                if (!dayVal) continue; // 日にちが未入力の行は無視する
+
+                const day = parseInt(dayVal, 10);
+                if (isNaN(day) || day < 1 || day > 31) continue;
+
+                const type = row.querySelector('.bulk-type').value;
+                const startTime = row.querySelector('.bulk-start').value;
+                const endTime = row.querySelector('.bulk-end').value;
+                let text = row.querySelector('.bulk-text').value.trim();
+
+                if (!text && type !== 'none') text = type;
+                if (!text) text = '予定';
+
+                const dateStr = `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+                eventsToAdd.push({
+                    date: dateStr,
+                    startTime: startTime,
+                    endTime: endTime,
+                    type: type,
+                    text: text
+                });
+            }
+
+            if (eventsToAdd.length === 0) {
+                showToast("有効な予定が入力されていません（日にちを入力してください）");
+                return;
+            }
+            
+            document.getElementById('bulkInputModal').classList.add('hidden');
+
+            for (const ev of eventsToAdd) {
+                if (isOfflineMode) {
+                    if (!allEventsData[ev.date]) allEventsData[ev.date] = [];
+                    allEventsData[ev.date].push({ id: 'bulk_' + Math.random(), ...ev, author: userName });
+                } else {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'events'), { ...ev, author: userName, createdAt: Date.now() });
+                }
+            }
+            renderCalendar();
+            showToast(`${eventsToAdd.length}件の予定を一括登録しました！`);
+        };
 
         document.getElementById('aiBtn').onclick = () => {
             const key = document.getElementById('geminiApiKey').value.trim();
